@@ -190,20 +190,48 @@
 
   const newsContainer = document.getElementById("activity-list");
   if (newsContainer) {
+    const archive = document.getElementById("acceptance-archive");
+    const archiveList = archive?.querySelector("ul");
+    const now = new Date();
+    const recentMonths = [now.getMonth(), now.getMonth() - 1].map((month) =>
+      new Date(Date.UTC(now.getFullYear(), month, 1)).toISOString().slice(0, 7)
+    );
+    const monthLabel = new Intl.DateTimeFormat("en-US", {month: "short", year: "numeric", timeZone: "UTC"});
     news.forEach((item) => {
-      const article = document.createElement("article");
-      article.className = "news-entry";
+      const acceptance = item.acceptance;
+      const date = acceptance ? monthLabel.format(new Date(`${acceptance.month}-01T00:00:00Z`)) : item.date;
       const links = (item.links || []).map((link) =>
         `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener">${escapeHtml(link.label)}</a>`
       ).join("");
+      const linkGroup = links ? `<div class="activity-links">${links}</div>` : "";
+
+      if (acceptance && (!acceptance.firstAuthor || !recentMonths.includes(acceptance.month))) {
+        if (archiveList) {
+          const entry = document.createElement("li");
+          entry.innerHTML = `
+            <time datetime="${escapeHtml(acceptance.month)}">${escapeHtml(date)}</time>
+            <div>
+              <strong>${escapeHtml(item.title)}</strong>
+              <p>${escapeHtml(item.description)}</p>
+              ${linkGroup}
+            </div>
+          `;
+          archiveList.appendChild(entry);
+          archive.hidden = false;
+        }
+        return;
+      }
+
+      const article = document.createElement("article");
+      article.className = "news-entry";
       article.innerHTML = `
-        <div class="news-date">${escapeHtml(item.date)}</div>
+        <div class="news-date">${escapeHtml(date)}</div>
         <span class="news-dot" aria-hidden="true"></span>
         <div class="news-content">
           <p class="news-type">${escapeHtml(item.type)}</p>
           <h3>${escapeHtml(item.title)}</h3>
           <p class="news-description">${escapeHtml(item.description)}</p>
-          ${links ? `<div class="activity-links">${links}</div>` : ""}
+          ${linkGroup}
         </div>
       `;
       newsContainer.appendChild(article);

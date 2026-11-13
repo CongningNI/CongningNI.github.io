@@ -276,24 +276,17 @@ const news = [
     date: "Nov 2026",
     type: "Award",
     title: "AMIA 2026 Distinguished Paper Award",
-    description: "Our paper “Disentangling Prompt Element Level Risk Factors for Hallucinations and Omissions in Mental Health LLM Responses” received a Distinguished Paper Award at the AMIA Annual Symposium.",
+    description: "I presented our paper “Disentangling Prompt Element Level Risk Factors for Hallucinations and Omissions in Mental Health LLM Responses” at the AMIA Annual Symposium, where it received a Distinguished Paper Award.",
     links: [
       {label: "AMIA Award", url: "https://amia.org/about-amia/amia-awards/research-awards/distinguished-paper-awards"},
       {label: "Paper", url: "https://arxiv.org/abs/2604.00014"}
     ]
   },
   {
-    date: "Nov 2026",
+    acceptance: {month: "2026-10", firstAuthor: false},
     type: "Paper acceptance",
-    title: "Weixin Liu’s paper accepted to EACL 2027 Findings",
-    description: "“Vectors Are Not Neutral: Sensitive-Information Inference from Exported LLM Representations in Summarization,” led by Weixin Liu, was accepted to Findings of the ACL at EACL 2027.",
-    links: [{label: "arXiv", url: "https://arxiv.org/abs/2605.26433"}]
-  },
-  {
-    date: "Oct 2026",
-    type: "Paper acceptance",
-    title: "Paper accepted to IEEE BigData 2026",
-    description: "“CPT/HCPCS Code Recommendation from Clinical Notes: A Comparative Evaluation of AI Methods” was accepted for presentation at the 9th Special Session on Healthcare Data, held as part of IEEE BigData 2026.",
+    title: "CPT/HCPCS Code Recommendation from Clinical Notes: A Comparative Evaluation of AI Methods",
+    description: "IEEE BigData 2026 · 9th Special Session on Healthcare Data",
     links: [{label: "medRxiv", url: "https://www.medrxiv.org/content/10.64898/2026.08.29.26361731v1"}]
   },
   {
@@ -304,10 +297,10 @@ const news = [
     links: []
   },
   {
-    date: "Sep 2026",
+    acceptance: {month: "2026-09", firstAuthor: false},
     type: "Paper acceptance",
-    title: "Paper accepted to ACML 2026",
-    description: "“Coverage-Controlled Preference Mining from Noisy Claim Verification for Evidence-Grounded Generation” was accepted to ACML 2026, held in December in Melbourne, Australia.",
+    title: "Coverage-Controlled Preference Mining from Noisy Claim Verification for Evidence-Grounded Generation",
+    description: "ACML 2026",
     links: [{label: "Conference", url: "https://www.acml-conf.org/2026/"}]
   },
   {
@@ -318,11 +311,11 @@ const news = [
     links: [{label: "ACM DOI", url: "https://doi.org/10.1145/3816980"}]
   },
   {
-    date: "Sep 2026",
+    acceptance: {month: "2026-09", firstAuthor: true},
     type: "Paper acceptance",
-    title: "Paper accepted to the WISE 2026 AI-for-Good Workshop",
-    description: "“From Clinical Free Text to Auditable Concepts: An Agentic Framework for Interpretable Prediction” was accepted to the WISE 2026 AI-for-Good Workshop.",
-    links: []
+    title: "From Clinical Free Text to Auditable Concepts: An Agentic Framework for Interpretable Prediction",
+    description: "WISE 2026 AI-for-Good Workshop",
+    links: [{label: "medRxiv", url: "https://www.medrxiv.org/content/10.64898/2026.09.02.26362086v1"}]
   },
 
   {

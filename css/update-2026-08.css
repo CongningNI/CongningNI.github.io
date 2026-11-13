@@ -110,6 +110,27 @@
   font-size: .9rem;
 }
 .news-toggle-wrap { margin-top: .35rem; }
+.acceptance-archive {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.acceptance-archive summary {
+  color: var(--accent-dark);
+  font-weight: 760;
+  cursor: pointer;
+}
+.acceptance-archive ul { margin: .5rem 0 0; padding: 0; list-style: none; }
+.acceptance-archive li {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, 7rem) minmax(0, 1fr);
+  gap: .5rem;
+  padding: .65rem 0;
+  font-size: .9rem;
+}
+.acceptance-archive time, .acceptance-archive p { color: var(--muted); }
+.acceptance-archive p { margin: .1rem 0 0; }
+.acceptance-archive .activity-links { margin-top: .35rem; }
 @media (max-width: 600px) {
   .news-timeline { --news-date-width: 73px; --news-marker-width: 23px; }
   .news-date { font-size: .75rem; padding-right: .5rem; }
