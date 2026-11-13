@@ -16,14 +16,6 @@ const activeSubmissions = [
     url: "https://arxiv.org/abs/2606.14961"
   },
   {
-    title: "Vectors Are Not Neutral: Sensitive-Information Inference from Exported LLM Representations in Summarization",
-    authors: "Weixin Liu, Bowen Qu, Juming Xiong, Congning Ni, Bradley A. Malin, Zhijun Yin",
-    venue: "EACL 2027 ARR Commitment",
-    date: "Committed October 2026",
-    status: "Under consideration",
-    url: "https://arxiv.org/abs/2605.26433"
-  },
-  {
     title: "Learning When to Sample: Confidence-Aware Selective Sampling for Efficient Chain-of-Thought Reasoning",
     authors: "Juming Xiong, Kevin H. Guo, Congning Ni, Weixin Liu, Chao Yan, Katherine Brown, Avinash Baidya, Xiang Gao, Bradley A. Malin, Zhijun Yin",
     venue: "ICLR 2027",
@@ -42,6 +34,14 @@ const activeSubmissions = [
 ];
 
 const publications = [
+  {
+    year: 2027,
+    title: "Vectors Are Not Neutral: Sensitive-Information Inference from Exported LLM Representations in Summarization",
+    venue: "Findings of the ACL: EACL 2027, accepted",
+    type: "conference",
+    status: "accepted",
+    links: [{label: "arXiv", url: "https://arxiv.org/abs/2605.26433"}]
+  },
   {
     year: 2026,
     title: "CPT/HCPCS Code Recommendation from Clinical Notes: A Comparative Evaluation of AI Methods",
@@ -70,7 +70,7 @@ const publications = [
   {
     year: 2026,
     title: "Disentangling Prompt Element Level Risk Factors for Hallucinations and Omissions in Mental Health LLM Responses",
-    venue: "AMIA 2026 Annual Symposium, accepted regular paper · Oral presentation",
+    venue: "AMIA 2026 Annual Symposium · Oral presentation · Distinguished Paper Award",
     type: "conference",
     status: "accepted",
     links: [
@@ -272,6 +272,23 @@ const publications = [
 ];
 
 const news = [
+  {
+    date: "Nov 2026",
+    type: "Award",
+    title: "AMIA 2026 Distinguished Paper Award",
+    description: "Our paper “Disentangling Prompt Element Level Risk Factors for Hallucinations and Omissions in Mental Health LLM Responses” received a Distinguished Paper Award at the AMIA Annual Symposium.",
+    links: [
+      {label: "AMIA Award", url: "https://amia.org/about-amia/amia-awards/research-awards/distinguished-paper-awards"},
+      {label: "Paper", url: "https://arxiv.org/abs/2604.00014"}
+    ]
+  },
+  {
+    date: "Nov 2026",
+    type: "Paper acceptance",
+    title: "Weixin Liu’s paper accepted to EACL 2027 Findings",
+    description: "“Vectors Are Not Neutral: Sensitive-Information Inference from Exported LLM Representations in Summarization,” led by Weixin Liu, was accepted to Findings of the ACL at EACL 2027.",
+    links: [{label: "arXiv", url: "https://arxiv.org/abs/2605.26433"}]
+  },
   {
     date: "Oct 2026",
     type: "Paper acceptance",
