@@ -5,16 +5,382 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Congning Ni, Ph.D. — Postdoctoral Research Fellow at Vanderbilt University Medical Center. Research in trustworthy clinical AI, caregiver communication, and health data science.">
   <meta name="author" content="Congning Ni">
-  <meta name="site-version" content="2026-11-13">
+  <meta name="site-version" content="2026-12-14">
   <meta name="theme-color" content="#7c3f42">
   <meta property="og:title" content="Congning Ni | Trustworthy Clinical AI">
   <meta property="og:description" content="Research at the intersection of clinical AI, caregiver communication, health data science, and trustworthy large language models.">
   <meta property="og:type" content="website">
   <title>Congning Ni | Trustworthy Clinical AI</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/update-2026-08.css?v=20261113-news">
-</head>
+  <style>:root {
+  --ink: #2f2a27;
+  --muted: #6f665f;
+  --accent: #7c3f42;
+  --accent-dark: #5e2f32;
+  --accent-soft: #f5e8e5;
+  --olive: #73735a;
+  --olive-soft: #ececdf;
+  --sand: #d5b897;
+  --paper: #fffdf9;
+  --soft: #f6f0e8;
+  --line: #e4d8cb;
+  --shadow: 0 22px 60px rgba(72, 48, 38, 0.12);
+  --radius: 22px;
+  --max: 1160px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+button, input { font: inherit; }
+.shell { width: min(calc(100% - 2.4rem), var(--max)); margin-inline: auto; }
+.skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 1000; padding: .75rem 1rem; background: var(--ink); color: #fff; border-radius: 8px; }
+.skip-link:focus { top: 1rem; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,253,249,.91);
+  border-bottom: 1px solid rgba(228,216,203,.88);
+  backdrop-filter: blur(15px);
+}
+.nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.brand { text-decoration: none; font-family: Georgia, "Times New Roman", serif; font-weight: 700; letter-spacing: -.018em; font-size: 1.16rem; }
+.nav-links { display: flex; align-items: center; gap: 1.25rem; }
+.nav-links a { text-decoration: none; color: #5b514b; font-size: .92rem; font-weight: 680; }
+.nav-links a:hover { color: var(--accent); }
+.nav-cv { border: 1px solid var(--line); border-radius: 999px; padding: .42rem .85rem; background: rgba(255,255,255,.58); }
+.nav-toggle { display: none; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: .45rem .8rem; color: var(--accent-dark); font-weight: 750; }
+
+.hero {
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  padding: 92px 0 82px;
+  background:
+    radial-gradient(circle at 86% 12%, rgba(213,184,151,.28), transparent 27%),
+    radial-gradient(circle at 8% 18%, rgba(124,63,66,.11), transparent 30%),
+    linear-gradient(180deg, #fbf5ed 0%, var(--paper) 82%);
+}
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(330px, .72fr); gap: 4.2rem; align-items: center; }
+.kicker { margin: 0 0 .75rem; color: var(--accent); text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 820; }
+.hero h1,
+.section-heading h2,
+.profile-card h2 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+.hero h1 { margin: 0 0 1rem; font-size: clamp(3.15rem, 6.8vw, 6.05rem); line-height: .96; letter-spacing: -.058em; font-weight: 700; }
+.degree { display: inline-block; margin-left: .28em; color: var(--accent); font-family: Inter, ui-sans-serif, sans-serif; font-size: .29em; font-weight: 760; letter-spacing: .015em; vertical-align: .45em; white-space: nowrap; }
+.role { margin: 0 0 1.15rem; color: #514843; font-size: clamp(1.03rem, 2vw, 1.32rem); font-weight: 650; line-height: 1.48; }
+.hero-statement { max-width: 780px; margin: 0 0 1.9rem; color: var(--muted); font-size: 1.08rem; }
+.hero-actions, .profile-links, .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: .76rem 1.08rem; border-radius: 999px; text-decoration: none; font-size: .92rem; font-weight: 780; transition: transform .18s ease, box-shadow .18s ease; }
+.button:hover { transform: translateY(-2px); }
+.primary { background: var(--accent); color: #fff; box-shadow: 0 12px 30px rgba(124,63,66,.22); }
+.secondary { background: rgba(255,255,255,.72); color: var(--accent-dark); border: 1px solid var(--line); }
+.profile-links { margin-top: 1.45rem; }
+.profile-links a { color: var(--accent-dark); text-decoration: none; font-size: .9rem; font-weight: 720; border-bottom: 1px solid transparent; }
+.profile-links a:hover { border-color: var(--accent-dark); }
+
+.profile-card {
+  overflow: hidden;
+  background: rgba(255,255,255,.84);
+  border: 1px solid var(--line);
+  border-radius: 34px 34px 22px 22px;
+  box-shadow: var(--shadow);
+  transform: rotate(.45deg);
+}
+.portrait-frame { position: relative; aspect-ratio: 4 / 4.8; overflow: hidden; background: #e8dfd2; }
+.portrait-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 58%, rgba(50,35,29,.12)); pointer-events: none; }
+.portrait { width: 100%; height: 100%; object-fit: cover; object-position: 58% 37%; display: block; filter: saturate(.92) contrast(.98); }
+.profile-card-copy { padding: 1.45rem 1.55rem 1.6rem; }
+.identity-label { margin: 0; color: var(--olive); text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; font-weight: 820; }
+.profile-card h2 { margin: .3rem 0 .52rem; font-size: 1.48rem; letter-spacing: -.025em; }
+.profile-card-copy > p:not(.identity-label) { color: var(--muted); margin-top: 0; font-size: .91rem; line-height: 1.58; }
+.identity-tags { display: flex; flex-wrap: wrap; gap: .42rem; margin-top: 1rem; }
+.identity-tags span { padding: .31rem .58rem; border-radius: 999px; background: var(--olive-soft); color: #565643; font-size: .75rem; font-weight: 720; }
+.identity-tags span:nth-child(2n) { background: var(--accent-soft); color: var(--accent-dark); }
+
+.section { padding: 92px 0; }
+.soft { background: var(--soft); }
+.section-heading { max-width: 860px; margin: 0 auto 2.8rem; text-align: center; }
+.section-heading h2 { margin: 0 0 .85rem; font-size: clamp(2.15rem, 4.8vw, 3.55rem); line-height: 1.08; letter-spacing: -.045em; font-weight: 700; }
+.section-heading > p:not(.kicker), .split-heading > div > p:not(.kicker) { color: var(--muted); }
+.split-heading { max-width: none; display: flex; align-items: end; justify-content: space-between; gap: 2rem; text-align: left; }
+.split-heading > div { max-width: 780px; }
+.updated { flex: 0 0 auto; color: var(--accent-dark) !important; font-size: .87rem; font-weight: 760; }
+
+.research-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.research-card { background: rgba(255,255,255,.84); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.55rem; box-shadow: 0 12px 30px rgba(72,48,38,.055); }
+.card-number { margin: 0 0 1rem; color: var(--accent); font-size: .78rem; font-weight: 850; letter-spacing: .12em; }
+.research-card h3 { margin: 0 0 .65rem; font-size: 1.17rem; line-height: 1.32; }
+.research-card p, .research-card li { color: var(--muted); font-size: .93rem; }
+.research-card ul { margin: 1rem 0 0; padding-left: 1.1rem; }
+.research-card li + li { margin-top: .3rem; }
+
+.submission-panel { margin-bottom: 2.2rem; padding: 1.45rem; border: 1px solid #ddc9b8; border-radius: 24px; background: linear-gradient(140deg, #fbf2ea, #fffdf9); }
+.panel-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.panel-heading h3 { margin: .1rem 0 0; font-size: 1.35rem; }
+.status-key { color: var(--muted); font-size: .8rem; }
+.status-dot { display: inline-block; width: 8px; height: 8px; margin-right: .35rem; border-radius: 50%; background: var(--olive); }
+.submission-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .75rem; }
+.submission-card { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 1rem; }
+.submission-top { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .45rem; }
+.status-badge, .role-badge { display: inline-flex; align-items: center; border-radius: 999px; padding: .24rem .52rem; font-size: .72rem; font-weight: 780; }
+.status-badge { background: #f5ead4; color: #6f5431; }
+.role-badge { background: var(--accent-soft); color: var(--accent-dark); }
+.submission-card h4 { margin: 0; font-size: .98rem; line-height: 1.4; }
+.submission-card h4 a { text-decoration: none; }
+.submission-card h4 a:hover { color: var(--accent); text-decoration: underline; }
+.submission-meta { margin: .4rem 0 0; color: var(--muted); font-size: .84rem; }
+.blind-note { margin: .45rem 0 0; color: #79643d; font-size: .78rem; font-style: italic; }
+
+.publication-toolbar { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.3rem; }
+.filter { border: 1px solid var(--line); background: #fff; color: #5c514b; border-radius: 999px; padding: .5rem .8rem; cursor: pointer; font-size: .84rem; font-weight: 760; }
+.filter:hover, .filter.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.publication-list { display: grid; gap: .58rem; }
+.publication-item { display: grid; grid-template-columns: 70px minmax(0,1fr) auto; gap: 1rem; align-items: start; padding: 1rem 1.08rem; background: #fff; border: 1px solid var(--line); border-radius: 14px; transition: transform .15s ease, box-shadow .15s ease; }
+.publication-item:hover { transform: translateY(-1px); box-shadow: 0 10px 25px rgba(72,48,38,.06); }
+.pub-year { color: var(--accent-dark); font-size: .84rem; font-weight: 820; }
+.pub-title { margin: 0; font-size: .96rem; line-height: 1.42; }
+.pub-title a { text-decoration: none; }
+.pub-title a:hover { color: var(--accent); text-decoration: underline; }
+.pub-venue { margin: .2rem 0 0; color: var(--muted); font-size: .86rem; }
+.pub-links { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; }
+.pub-links a { text-decoration: none; color: var(--accent-dark); border: 1px solid var(--line); border-radius: 999px; padding: .25rem .5rem; font-size: .72rem; font-weight: 760; white-space: nowrap; }
+.pub-links a:hover { border-color: var(--accent); color: var(--accent); }
+.publication-item.hidden { display: none; }
+
+.activity-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+.activity-card { display: grid; grid-template-columns: 92px minmax(0,1fr); gap: 1rem; padding: 1.35rem; background: rgba(255,255,255,.88); border: 1px solid var(--line); border-radius: var(--radius); }
+.activity-date { color: var(--accent-dark); font-size: .82rem; font-weight: 820; }
+.activity-type { margin: 0 0 .2rem; color: var(--olive); text-transform: uppercase; letter-spacing: .1em; font-size: .68rem; font-weight: 850; }
+.activity-card h3 { margin: 0 0 .32rem; font-size: 1rem; line-height: 1.38; }
+.activity-card p { margin: 0; color: var(--muted); font-size: .88rem; }
+
+.timeline { max-width: 860px; margin-inline: auto; display: grid; gap: .7rem; }
+.timeline-item { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 1.5rem; padding: 1.15rem 1.3rem; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.64); }
+.timeline-item span { color: var(--accent-dark); font-size: .84rem; font-weight: 820; }
+.timeline-item h3 { margin: 0 0 .15rem; font-size: 1rem; }
+.timeline-item p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+.site-footer { padding: 2.2rem 0; background: #3b302c; color: #fff; }
+.footer-grid { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+.site-footer p { margin: .2rem 0 0; color: #d8cbc1; font-size: .87rem; }
+.footer-links a { color: #fff; text-decoration: none; font-size: .87rem; }
+.footer-links a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .hero-grid, .research-grid { grid-template-columns: 1fr; }
+  .profile-card { max-width: 560px; transform: none; }
+  .submission-grid, .activity-grid { grid-template-columns: 1fr; }
+  .publication-item { grid-template-columns: 58px minmax(0,1fr); }
+  .pub-links { grid-column: 2; justify-content: flex-start; }
+}
+
+@media (max-width: 720px) {
+  .nav-toggle { display: inline-flex; }
+  .nav-links { position: absolute; top: 70px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: .75rem 1.2rem 1.2rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: .65rem 0; }
+  .nav-cv { border: 0; border-radius: 0; }
+  .hero { min-height: 0; padding-top: 70px; }
+  .hero-grid { gap: 2.4rem; }
+  .hero h1 { font-size: clamp(3rem, 18vw, 5rem); }
+  .degree { font-size: .26em; vertical-align: .5em; }
+  .section { padding: 68px 0; }
+  .split-heading, .panel-heading, .footer-grid { align-items: flex-start; flex-direction: column; }
+  .section-heading { text-align: left; }
+  .publication-item { grid-template-columns: 1fr; gap: .35rem; }
+  .pub-links { grid-column: auto; }
+  .activity-card, .timeline-item { grid-template-columns: 1fr; gap: .5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* v3 refinements */
+.submission-top { justify-content: flex-start; }
+.submission-authors { margin: .42rem 0 0; color: #514843; font-size: .82rem; line-height: 1.48; }
+.submission-authors strong { color: var(--accent-dark); font-weight: 820; }
+.activity-links { display: flex; flex-wrap: wrap; gap: .42rem; margin-top: .68rem; }
+.activity-links a { text-decoration: none; color: var(--accent-dark); border: 1px solid var(--line); border-radius: 999px; padding: .25rem .56rem; font-size: .72rem; font-weight: 760; }
+.activity-links a:hover { border-color: var(--accent); color: var(--accent); }
+
+html{scroll-padding-top:80px}
+.hero{min-height:0;padding:clamp(40px,6vh,76px) 0}
+.hero-grid{grid-template-columns:1fr min(21vw,246px);gap:5%;padding-inline:2%}
+.hero h1{font-size:clamp(3rem,6.1vw,5.7rem)}
+.role{margin:0;font-size:1.2rem}
+.affil{margin:.2rem 0 1rem;color:#514843}
+.hero-statement{max-width:650px;margin:0}
+.profile-links{gap:1.3rem;margin-top:1.2rem}
+.honors{border-block:1px solid var(--line);padding:24px 2% 30px}
+.awards{display:grid;grid-template-columns:1.1fr 1.1fr 1fr}
+.awards>*{display:grid;text-decoration:none;padding-right:16px;align-content:start;gap:5px}
+.awards>*+*{border-left:1px solid var(--line);padding-left:2vw}
+.awards small{font-size:.82rem;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.awards strong{font: bold clamp(18px,1.6vw,23px)/1.2 Georgia,serif;letter-spacing:-.025em}
+.awards span{font-size:.88rem;color:var(--muted)}
+.awards a:hover strong,.news-content a:hover{color:var(--accent);text-decoration:underline}
+#news,#research{padding-block:54px}
+#news .section-heading,#research .section-heading{margin-bottom:1.6rem}
+#news h2{font-size:2.6rem}
+.news-content{padding-block:0 14px}
+.news-content h3,.news-description{margin:0}
+.news-content a{text-decoration:none}
+.news-entry{padding:0;margin-bottom:14px}
+.news-entry[hidden],.publication-expand-wrap[hidden]{display:none!important}
+#publications .publication-toolbar{flex-wrap:wrap}
+@media(max-width:940px){
+.hero-grid{grid-template-columns:1fr 23%;padding:0;gap:3%}
+.hero h1{font-size:5.9vw}
+.awards strong{font-size:18px}
+}
+@media(max-width:700px){
+.hero-grid{display:block;position:relative}
+.hero{padding:34px 0}
+.profile-card{position:absolute;top:0;right:0;width:21%;border-radius:18px}
+.hero .kicker,.hero h1{width:75%}
+.hero .kicker{font-size:.62rem}
+.hero h1{font-size:8.6vw;margin-bottom:1.6rem}
+.affil,.hero-statement{font-size:.97rem}
+.profile-links{gap:.6rem 1rem}
+.awards{display:block}
+.awards>*+*{border:0;padding:14px 0 0}
+.awards>*{gap:1px}
+.honors{padding:20px 0}
+.awards span{font-size:.84rem}
+}
+html{scroll-padding-top:76px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.hero{padding:clamp(32px,5vh,64px) 0}
+.hero-statement{font-size:1rem;max-width:640px}
+.profile-links{gap:.4rem clamp(1.2rem,2.2vw,2rem);margin-top:1rem}
+.profile-links a,.profile-links a:hover{display:inline-flex;align-items:center;min-height:42px;font-size:.92rem;font-weight:650;border:0;text-decoration:underline;text-decoration-color:#a46965;text-decoration-thickness:1.4px;text-underline-offset:6px}
+.profile-links a:hover,main a:hover{color:var(--accent);text-decoration-thickness:2px}
+main a,summary{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#b69189}
+main h2{font:700 clamp(2rem,3.15vw,2.75rem)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0 0 1.45rem}
+#background{padding:1.65rem 2% 1.35rem;border-block:1px solid var(--line)}
+#background h2{font-size:clamp(1.55rem,2.2vw,2rem);margin-bottom:1.1rem}
+.bio{display:grid;grid-template-columns:1.15fr 1fr;gap:1rem 3vw}
+.bio>div{display:flex;gap:1rem}
+.bio time,.feed time,.paper time,#awards small{color:var(--accent);font-size:.79rem;font-weight:650;white-space:nowrap;line-height:1.8}
+.bio time{min-width:6.15rem}
+.bio p,.feed p,#awards p,.paper p{color:var(--muted);margin:0;font-size:.875rem;line-height:1.5}
+.bio b{color:var(--ink);font-size:.94rem;font-weight:600}
+.bio.more{margin:1.15rem 0}
+summary{display:flex;align-items:center;gap:.55rem;cursor:pointer;width:fit-content;font-size:.84rem;font-weight:650;padding:.45rem 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:1rem}
+details[open]>summary:after{content:'−'}
+details:not([open])>summary span+span,details[open]>summary span:first-child,details[open]+.feed,details[open]+.latest{display:none}
+#background summary{margin-top:.4rem}
+.pair{display:grid;grid-template-columns: .93fr 1.07fr;padding:3rem 2%;gap:4vw}
+#awards article+article{margin-top:1.15rem}
+#awards small{font-size:.72rem;letter-spacing:.11em}
+#awards h3{font:700 clamp(1.15rem,1.7vw,1.45rem)/1.28 Georgia,serif;letter-spacing:-.02em;margin:.13rem 0 .2rem}
+#awards h3 a{color:inherit}
+#awards p a{color:var(--muted)}
+#news,#publications{position:relative;min-width:0}
+#news{padding:0 0 0 3vw;border-left:1px solid var(--line)}
+#news h2{font-size:clamp(2rem,3.15vw,2.75rem)}
+#news summary,#publications summary{position:absolute;right:0;top:0}
+.feed{max-height:294px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#bc9b91 transparent;padding:0 1rem 0 .5rem}
+.feed article{position:relative;border-left:1px solid var(--line);padding:0 0 1rem 1.25rem}
+.feed article:before{content:'';position:absolute;left:-5px;top:7px;width:9px;height:9px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 3px var(--paper)}
+.feed p{color:#504843}
+.feed a{white-space:nowrap;font-size:.8rem;margin-right:4px}
+#research{padding:3.5rem 0}
+#research h2{text-align:center}
+.research-card h3{font-size:1.065rem}
+.research-card p:not(.card-number),.research-card li{font-size:.89rem}
+.research-card em,.paper em{color:var(--accent-dark);font-weight:550}
+.research-card .card-number{color:var(--accent);font-size:.78rem}
+#publications{margin-block:3.5rem 4rem}
+#publications h2{margin-bottom:.6rem}
+.totals{font-size:.9rem;color:var(--muted);margin:0 0 1.4rem}
+.totals strong{color:var(--ink)}
+.paper{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;align-items:start;gap:.85rem;border-bottom:1px solid var(--line);padding:.62rem 0}
+.paper[hidden]{display:none}
+.paper h3{font-size:.87rem;line-height:1.35;font-weight:550;margin:0;overflow-wrap:anywhere}
+.paper h3 a{color:inherit;text-decoration:none}
+.paper h3 a:hover{text-decoration:underline}
+.paper p{font-size:.79rem;margin-top:.15rem;line-height:1.38}
+.references{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.6rem;max-width:190px}
+.references a{font-weight:600;font-size:.76rem;min-height:25px}
+.full,.latest{border-top:1px solid var(--line)}
+.full{margin-bottom:1rem}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.filters button{border:none;border-radius:8px;background:var(--soft);font-size:.8rem;color:var(--accent-dark);padding:.52rem .8rem;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--accent);color:white}
+#service{border-top:1px solid var(--line);padding:2.4rem 0}
+#service h2{font-size:clamp(1.65rem,2.55vw,2.18rem);margin-bottom:.65rem}
+#service p{color:var(--muted);font-size:.91rem;margin:.3rem 0}
+#service article{padding:.85rem 0;border-top:1px solid var(--line)}
+#service h3{font-size:.95rem;margin:0}
+.aside-note{margin:0 auto;padding:1.7rem 0 2.5rem;text-align:center;font:italic 1.12rem/1.6 Georgia,serif;color:var(--accent-dark)}
+.aside-note:before{content:"";display:block;width:48px;margin:0 auto 1.25rem;height:1px;background:var(--sand)}
+@media(max-width:940px){.nav-links{gap:.8rem}.nav-links a{font-size:.83rem}.nav{gap:.65rem}.bio>div{display:block}.hero-statement{font-size:.95rem}}
+@media(max-width:810px){
+.nav-toggle{display:inline-flex}
+.nav-links{position:absolute;top:70px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:.75rem 1.2rem 1rem;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav-links.open{display:flex}.nav-links a{padding:.55rem 0;font-size:.93rem}
+.paper{grid-template-columns:3rem minmax(0,1fr);gap:.22rem .5rem}
+.references{grid-column:2;justify-content:flex-start;max-width:none;gap:1rem}
+.references a{font-size:.81rem}
+.paper h3{font-size:.92rem}.paper p{font-size:.83rem}}
+@media(max-width:700px){
+.pair,.bio{grid-template-columns:1fr}
+#background,.pair{padding:1.75rem 0}
+.pair{gap:2rem}
+#news{border:0;padding:0}
+#news details:not([open])+.feed{max-height:none}
+#news details[open] .feed{max-height:none}
+#publications summary{position:static;margin-bottom:.55rem}
+.totals{margin-bottom:.2rem}
+.profile-card{max-width:86px}
+.hero .kicker{max-width:70%}
+.hero h1{margin-bottom:2rem}
+#publications{margin-block:2rem}
+}
+.history,.service-lines,.endnote{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(24px,4vw,64px)}
+.history>div>div{display:grid;grid-template-columns:6.4rem 1fr;gap:.5rem;line-height:1.5;padding:.55rem 0}
+.history time{color:var(--accent);font-weight:650;font-size:.79rem;padding-top:.13rem}
+.history p{margin:0;color:var(--muted);font-size:.87rem}
+.history b{font-size:.935rem;color:var(--ink);font-weight:600}
+#background h2{margin-bottom:.7rem}
+#service{padding:2.65rem 0}
+#service article{border-top:none;padding:.65rem 0 0}
+#service h3{color:var(--accent-dark)}
+#service p{line-height:1.7}
+.supplement{background:linear-gradient(165deg,#faf5ed,#fffdf9 72%);border-top:1px solid var(--line)}
+.endnote{align-items:center;grid-template-columns:1.65fr 1fr;padding:3rem 2% 3.2rem}
+.endnote h2{font-size:clamp(1.85rem,3.1vw,2.65rem)}
+.endnote ol{list-style:none;padding:0;margin:0;counter-reset:note}
+.endnote li{display:grid;grid-template-columns:2.2rem auto;align-items:baseline;counter-increment:note;color:#554943;line-height:1.6;font-size:.965rem;margin:1rem 0}
+.endnote li:before{content:counter(note,decimal-leading-zero);font:italic 1.05rem Georgia,serif;color:var(--accent)}
+.endnote figure{margin:0;text-align:center}
+.endnote img{width:min(65%,182px);height:auto;display:block;margin:auto}
+.endnote figcaption{font:italic .92rem/1.5 Georgia,serif;color:var(--muted);margin-top:.85rem}
+.endnote strong{color:var(--accent-dark)}
+.endnote small{display:block;margin-top:.35rem;font:normal .76rem/1.5 system-ui}
+@media(max-width:940px){.history>div>div{display:block}}
+@media(max-width:720px){.history,.service-lines,.endnote{grid-template-columns:1fr;gap:0}.endnote{padding-inline:0}.endnote figure{margin-top:1rem}.endnote img{max-width:152px}.history>div>div{display:grid;grid-template-columns:5.8rem 1fr}.history time{font-size:.73rem}.service-lines article+article{margin-top:.4rem}}
+@media(min-width:941px){.hero-grid{grid-template-columns:minmax(0,1fr) min(21vw,246px);padding-inline:2% 5%}}
+.endnote li{display:block;position:relative;padding-left:2.2rem}.endnote li:before{position:absolute;left:0;top:.25rem}.endnote li strong{font-weight:600;color:var(--accent-dark)}
+</style></head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -23,29 +389,21 @@
       <a class="brand" href="#home" aria-label="Congning Ni homepage">Congning Ni</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <div class="nav-links" id="nav-links">
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#news">News</a>
-        <a href="#service">Service</a>
-        <a href="#background">Background</a>
-        <a class="nav-cv" href="assets/Congning_Ni_CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="#background">Background</a><a href="#awards">Awards</a><a href="#news">News</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#service">Service</a><a class="nav-cv" href="assets/Congning_Ni_CV.pdf" target="_blank" rel="noopener">CV</a>
       </div>
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main"><div id="front">
     <section class="hero" id="home">
       <div class="shell hero-grid">
         <div class="hero-copy">
           <p class="kicker">Trustworthy, human-centered AI for health</p>
           <h1>Congning Ni <span class="degree">Ph.D.</span></h1>
-          <p class="role">Postdoctoral Research Fellow<br>Department of Biomedical Informatics, Vanderbilt University Medical Center</p>
-          <p class="hero-statement">I develop AI methods that connect health data and human communication to improve caregiving, risk detection, and trustworthy clinical decision support.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#research">Explore my research</a>
-            <a class="button secondary" href="assets/Congning_Ni_CV.pdf" target="_blank" rel="noopener">Download CV</a>
-          </div>
-          <div class="profile-links" aria-label="Professional profiles">
+          <p class="role">Postdoctoral Research Fellow</p>
+<p class="affil">Biomedical Informatics · Vanderbilt University Medical Center</p>
+<p class="hero-statement">I study how care needs change over time. I use clinical notes to anticipate risks and compare AI-generated health advice with guidance from caregivers and clinicians.</p>
+<div class="profile-links" aria-label="Professional profiles">
             <a href="mailto:congning.ni.1@vumc.org">Email</a>
             <a href="https://scholar.google.com/citations?user=ovVin3oAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
             <a href="https://orcid.org/0000-0001-6950-6948" target="_blank" rel="noopener">ORCID</a>
@@ -54,202 +412,31 @@
           </div>
         </div>
 
-        <aside class="profile-card" aria-label="Portrait and research identity">
+        <aside class="profile-card" aria-label="Portrait">
           <div class="portrait-frame">
             <img src="assets/profile.jpg" alt="Portrait of Congning Ni" class="portrait">
           </div>
-          <div class="profile-card-copy">
-            <p class="identity-label">Research identity</p>
-            <h2>Connected AI for Care</h2>
-            <p>Developing clinically grounded and human-centered AI for health communication, caregiving, risk modeling, and trustworthy decision support.</p>
-            <div class="identity-tags" aria-label="Research areas">
-              <span>Clinical NLP</span>
-              <span>Health AI</span>
-              <span>Caregiver informatics</span>
-              <span>EHR data science</span>
-              <span>Trustworthy LLMs</span>
-              <span>Social computing</span>
-            </div>
-          </div>
-        </aside>
+          </aside>
       </div>
     </section>
 
-    <section class="section soft" id="research">
-      <div class="shell">
-        <div class="section-heading">
-          <p class="kicker">Research</p>
-          <h2>Connecting data, language, and care</h2>
-          <p>Three connected areas shape my research program.</p>
-        </div>
-        <div class="research-grid">
-          <article class="research-card">
-            <p class="card-number">01</p>
-            <h3>Caregiver support and communication</h3>
-            <p>Characterizing caregiver needs and designing AI tools that help people organize concerns, prepare questions, and navigate longitudinal care.</p>
-            <ul>
-              <li>ADRD caregiver narratives and online communities</li>
-              <li>Peer, clinician, and AI response comparison</li>
-              <li>Caregiver-facing copilots and retrieval-augmented systems</li>
-            </ul>
-          </article>
-          <article class="research-card">
-            <p class="card-number">02</p>
-            <h3>Clinical risk and multimodal evidence</h3>
-            <p>Integrating EHRs, clinical notes, patient-reported data, and other longitudinal signals to identify care-related risks earlier.</p>
-            <ul>
-              <li>Cancer medication discontinuation</li>
-              <li>Structured and unstructured clinical data integration</li>
-              <li>Interpretable prediction and evidence characterization</li>
-            </ul>
-          </article>
-          <article class="research-card">
-            <p class="card-number">03</p>
-            <h3>Trustworthy LLMs for healthcare</h3>
-            <p>Evaluating and aligning large language models so they behave safely, transparently, and consistently in sensitive health settings.</p>
-            <ul>
-              <li>Hallucination, omission, and factual grounding</li>
-              <li>Clinical summarization and preference alignment</li>
-              <li>Mental health and patient-facing AI evaluation</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="ongoing-wrap" id="ongoing">
-          <div class="ongoing-heading">
-            <div>
-              <p class="kicker">Research in progress</p>
-              <h3>Ongoing work</h3>
-            </div>
-            <p>Active research threads that are still evolving and are not represented as current submissions.</p>
-          </div>
-          <article class="ongoing-card">
-            <div>
-              <span class="work-status">Active development</span>
-              <h4>Agentic concept learning for interpretable clinical prediction</h4>
-              <p>Developing auditable concept-learning methods for longitudinal clinical text, with an emphasis on interpretable prediction and traceable evidence.</p>
-            </div>
-            <div class="work-tags" aria-label="Ongoing work topics">
-              <span>Clinical NLP</span>
-              <span>Agentic AI</span>
-              <span>Interpretability</span>
-              <span>Longitudinal EHR</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="publications">
-      <div class="shell">
-        <div class="section-heading split-heading">
-          <div>
-            <p class="kicker">Publications</p>
-            <h2>Selected work</h2>
-            <p>Published, accepted, and ongoing research, with public links when available.</p>
-          </div>
-          <p class="updated">Last updated November 13, 2026</p>
-        </div>
-
-        <div class="submission-panel">
-          <div class="panel-heading">
-            <div>
-              <p class="kicker">Current manuscripts</p>
-              <h3>Active submissions & commitments</h3>
-            </div>
-            <span class="status-key"><span class="status-dot"></span> Statuses reflect current public submission records when available</span>
-          </div>
-          <div id="active-submissions" class="submission-grid" aria-live="polite"></div>
-        </div>
-
-        <div class="publication-toolbar" aria-label="Publication filters">
-          <button class="filter active" type="button" data-filter="all">All</button>
-          <button class="filter" type="button" data-filter="accepted">Published & accepted</button>
-          <button class="filter" type="button" data-filter="journal">Journals</button>
-          <button class="filter" type="button" data-filter="conference">Conference papers</button>
-          <button class="filter" type="button" data-filter="preprint">Preprints</button>
-          <button class="filter" type="button" data-filter="chapter">Book chapter</button>
-        </div>
-        <div id="publication-list" class="publication-list" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <section class="section soft" id="news">
-      <div class="shell">
-        <div class="section-heading">
-          <p class="kicker">News & highlights</p>
-          <h2>News</h2>
-          <p>Recent recognitions, research highlights, invited talks, and presentations.</p>
-        </div>
-        <div id="activity-list" class="news-timeline" aria-label="News and highlights timeline"></div>
-        <details id="acceptance-archive" class="acceptance-archive" hidden>
-          <summary>Paper acceptance archive</summary>
-          <ul></ul>
-        </details>
-      </div>
-    </section>
-
-    <section class="section" id="service">
-      <div class="shell">
-        <div class="section-heading">
-          <p class="kicker">Academic service</p>
-          <h2>Service to the research community</h2>
-          <p>Selected reviewing and program service across computing and health informatics communities.</p>
-        </div>
-        <div class="service-grid">
-          <article class="service-card">
-            <p class="service-type">Conference & community reviewing</p>
-            <h3>Peer review</h3>
-            <p><strong>2027:</strong> ACM FAccT · ICWSM · AAAI</p>
-            <p>Other venues: ACL Rolling Review · ACM CHI · The Web Conference · ICTAI · AMIA</p>
-          </article>
-          <article class="service-card">
-            <p class="service-type">Program committee</p>
-            <h3>ACM Web Science</h3>
-            <p>Regular-paper Program Committee member, 2023–2024.</p>
-          </article>
-          <article class="service-card">
-            <p class="service-type">Journal reviewing</p>
-            <h3>Biomedical & health informatics</h3>
-            <p>Review service for JMIR publications and Frontiers in Public Health.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section soft" id="background">
-      <div class="shell">
-        <div class="section-heading">
-          <p class="kicker">Background</p>
-          <h2>Appointments and education</h2>
-        </div>
-        <div class="timeline">
-          <article class="timeline-item">
-            <div><span>2025–Present</span></div>
-            <div><h3>Postdoctoral Research Fellow</h3><p>Department of Biomedical Informatics, Vanderbilt University Medical Center</p></div>
-          </article>
-          <article class="timeline-item">
-            <div><span>2024</span></div>
-            <div><h3>Doctoral Research Intern</h3><p>American Institutes for Research, Institute of Education Sciences</p></div>
-          </article>
-          <article class="timeline-item">
-            <div><span>2020–2025</span></div>
-            <div><h3>Ph.D. in Computer Science</h3><p>Vanderbilt University</p></div>
-          </article>
-          <article class="timeline-item">
-            <div><span>2018–2019</span></div>
-            <div><h3>M.E. in Computer Engineering</h3><p>Vanderbilt University</p></div>
-          </article>
-          <article class="timeline-item">
-            <div><span>2014–2018</span></div>
-            <div><h3>B.S. in Computer Science</h3><p>Donghua University</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
+    <section id="background" class="shell"><h2>Appointments &amp; education</h2>
+<div class="history"><div><div><time>2025–present</time><p><b>Postdoctoral Research Fellow</b><br>Biomedical Informatics, Vanderbilt University Medical Center</p></div><div><time>2024</time><p><b>Doctoral Research Intern</b><br>American Institutes for Research, Institute of Education Sciences</p></div></div><div><div><time>2020–2025</time><p><b>Ph.D. in Computer Science</b><br>Vanderbilt University · <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=ovVin3oAAAAJ&amp;sortby=pubdate&amp;citation_for_view=ovVin3oAAAAJ:kNdYIx-mwKoC" target="_blank" rel="noopener">Dissertation</a></p></div><div><time>2018–2019</time><p><b>M.E. in Computer Engineering</b><br>Vanderbilt University</p></div><div><time>2014–2018</time><p><b>B.S. in Computer Science</b><br>Donghua University</p></div></div></div></section><div class="shell pair"><section id="awards"><h2>Awards &amp; honors</h2>
+<article><small>AMIA · 2026</small><h3><a href="https://amia.org/about-amia/amia-awards/research-awards/distinguished-paper-awards" target="_blank" rel="noopener">Distinguished Paper Award</a></h3><p><a href="https://arxiv.org/abs/2604.00014" target="_blank" rel="noopener">Hallucinations and omissions in mental health AI</a></p></article>
+<article><small>ACM CSCW · 2026</small><h3>Impact Recognition</h3><p><a href="https://doi.org/10.1145/3816980" target="_blank" rel="noopener">One Question, Four Voices</a></p></article>
+<article><small>ACM SIGCHI · 2026</small><h3>Gary Marsden Travel Award</h3></article></section><aside id="news"><h2>News</h2><details><summary><span>All news</span><span>Highlights</span></summary><div class="feed" tabindex="0" aria-label="All news in reverse chronological order"><article><time>Nov 2026</time><p>I presented our paper “Disentangling Prompt Element Level Risk Factors for Hallucinations and Omissions in Mental Health LLM Responses” at the AMIA Annual Symposium, where it received a Distinguished Paper Award. <a href="https://amia.org/about-amia/amia-awards/research-awards/distinguished-paper-awards" target="_blank" rel="noopener">AMIA Award</a> <a href="https://arxiv.org/abs/2604.00014" target="_blank" rel="noopener">Paper</a></p></article><article><time>Sep 2026</time><p>Received a Gary Marsden Travel Award in recognition of contributions to the SIGCHI research community. </p></article><article><time>Sep 2026</time><p>“One Question, Four Voices” received an Impact Recognition and is now formally published in Proceedings of the ACM on Human-Computer Interaction. <a href="https://doi.org/10.1145/3816980" target="_blank" rel="noopener">ACM DOI</a></p></article><article><time>Jul 2026</time><p>Vanderbilt Health News highlighted the study comparing interpretable GPT-4o and traditional machine learning for cancer medication discontinuation prediction. <a href="https://news.vumc.org/2026/07/02/teams-prediction-task-compares-gpt-4o-with-classic-machine-learning/" target="_blank" rel="noopener">Vanderbilt Health News</a></p></article><article><time>2026</time><p>Invited presenter and discussion leader on early Alzheimer’s disease prediction using longitudinal EHR data, hosted by VMAC and VADRC. <a href="https://www.nature.com/articles/s43856-025-01206-w" target="_blank" rel="noopener">Article</a></p></article><article><time>Nov 2025</time><p>Presented performance evaluation of GPT-4o and traditional machine learning for cancer medication discontinuation prediction. <a href="https://doi.org/10.3233/SHTI260271" target="_blank" rel="noopener">Paper</a></p></article><article><time>Aug 2025</time><p>Presented research on online caregiving discussions across racial groups of informal Alzheimer’s disease caregivers. <a href="https://doi.org/10.3233/SHTI251366" target="_blank" rel="noopener">Paper</a></p></article><article><time>Apr–May 2025</time><p>Presented Catalysts of Conversation, a study of interaction dynamics in Alzheimer’s disease online communities. <a href="https://doi.org/10.1145/3696410.3714736" target="_blank" rel="noopener">Paper</a></p></article></div></details><div class="feed" tabindex="0" aria-label="Four highlights"><article><time>Nov 2026</time><p>I presented our study of how prompts affect errors in mental health AI at AMIA. <a href="https://amia.org/about-amia/amia-awards/research-awards/distinguished-paper-awards" target="_blank" rel="noopener">AMIA Award</a> <a href="https://arxiv.org/abs/2604.00014" target="_blank" rel="noopener">Paper</a></p></article><article><time>Sep 2026</time><p>One Question, Four Voices appeared in Proceedings of the ACM on Human-Computer Interaction. <a href="https://doi.org/10.1145/3816980" target="_blank" rel="noopener">ACM DOI</a></p></article><article><time>Jul 2026</time><p>Vanderbilt Health featured our comparison of GPT-4o and traditional models for predicting cancer medication discontinuation. <a href="https://news.vumc.org/2026/07/02/teams-prediction-task-compares-gpt-4o-with-classic-machine-learning/" target="_blank" rel="noopener">Vanderbilt Health News</a></p></article><article><time>2026</time><p>I led a Vanderbilt journal club discussion on predicting Alzheimer’s disease from longitudinal health records. <a href="https://www.nature.com/articles/s43856-025-01206-w" target="_blank" rel="noopener">Article</a></p></article></div></aside></div><section id="research" class="soft"><div class="shell"><h2>Research</h2><div class="research-grid"><article class="research-card"><p class="card-number">01</p><h3>Longitudinal health modeling</h3><p>How can we tell <em>when someone’s care needs are changing</em>? I study patterns in health records that may signal a transition in dementia care or early discontinuation of cancer treatment.</p><ul><li>Dementia care trajectories</li><li>Cancer medication discontinuation</li></ul></article><article class="research-card"><p class="card-number">02</p><h3>Interpretable clinical AI</h3><p>I build methods that connect predictions to <em>specific evidence in clinical notes</em>. I also study when the available evidence is too limited to support a reliable prediction.</p><ul><li>Evidence extraction from clinical notes</li><li>Selective prediction under uncertainty</li></ul></article><article class="research-card"><p class="card-number">03</p><h3>Trustworthy AI for health communication</h3><p>I compare advice from AI systems, clinicians, and caregivers to understand <em>where their recommendations diverge</em> and what gets lost in a generated response.</p><ul><li>Dementia caregiving advice</li><li>Errors and omissions in mental health AI</li></ul></article></div></div></section><section id="publications" class="shell"><h2>Publications</h2><p class="totals"><strong>28</strong> published or accepted works · <strong>5</strong> preprints &nbsp; <a href="https://scholar.google.com/citations?user=ovVin3oAAAAJ" target="_blank" rel="noopener">Google Scholar</a></p>
+<details><summary><span>All publications (33)</span><span>Show fewer</span></summary><div class="filters" role="group" aria-label="Filter publications"><button data-category="all" aria-pressed="true">All</button><button data-category="accepted" aria-pressed="false">Published & accepted</button><button data-category="conference" aria-pressed="false">Conferences</button><button data-category="journal" aria-pressed="false">Journals</button><button data-category="chapter" aria-pressed="false">Book chapters</button><button data-category="preprint" aria-pressed="false">Preprints</button></div><div class="full"><article class="paper conference accepted"><time>2027</time><div><h3><a href="https://arxiv.org/abs/2605.26433" target="_blank" rel="noopener">Vectors Are Not Neutral: Sensitive-Information Inference from Exported LLM Representations in Summarization</a></h3><p>Findings of the ACL: EACL 2027 · Accepted</p></div><div class="references"><a href="https://arxiv.org/abs/2605.26433" target="_blank" rel="noopener">arXiv</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://www.medrxiv.org/content/10.64898/2026.08.29.26361731v1" target="_blank" rel="noopener">CPT/HCPCS Code Recommendation from Clinical Notes: A Comparative Evaluation of AI Methods</a></h3><p>IEEE BigData 2026 · 9th Special Session on Healthcare Data · Accepted</p></div><div class="references"><a href="https://www.medrxiv.org/content/10.64898/2026.08.29.26361731v1" target="_blank" rel="noopener">medRxiv</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://www.medrxiv.org/content/10.64898/2026.09.02.26362086v1" target="_blank" rel="noopener">From Clinical Free Text to Auditable Concepts: An Agentic Framework for Interpretable Prediction</a></h3><p>WISE 2026 · 3rd International Workshop on AI-for-Good: AI for a Better Society · Accepted</p></div><div class="references"><a href="https://www.medrxiv.org/content/10.64898/2026.09.02.26362086v1" target="_blank" rel="noopener">medRxiv</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://arxiv.org/abs/2608.01570" target="_blank" rel="noopener">Characterizing Treatment-Context Medication Evidence Across Clinic Notes and Structured EHR Medication History</a></h3><p>IEEE BIBM 2026 Workshop · Accepted (revision requested)</p></div><div class="references"><a href="https://arxiv.org/abs/2608.01570" target="_blank" rel="noopener">arXiv</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://amia.secure-platform.com/symposium/gallery/rounds/82037/details/29233" target="_blank" rel="noopener">Disentangling Prompt Element Level Risk Factors for Hallucinations and Omissions in Mental Health LLM Responses</a></h3><p>AMIA 2026 Annual Symposium · Oral presentation · <em>Distinguished Paper Award</em></p></div><div class="references"><a href="https://amia.secure-platform.com/symposium/gallery/rounds/82037/details/29233" target="_blank" rel="noopener">AMIA Program</a><a href="https://openreview.net/forum?id=dgTh0MYNVP" target="_blank" rel="noopener">OpenReview</a><a href="https://arxiv.org/abs/2604.00014" target="_blank" rel="noopener">arXiv</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://arxiv.org/abs/2603.10494" target="_blank" rel="noopener">Coverage-Controlled Preference Mining from Noisy Claim Verification for Evidence-Grounded Generation</a></h3><p>ACML 2026 · Accepted</p></div><div class="references"><a href="https://arxiv.org/abs/2603.10494" target="_blank" rel="noopener">arXiv</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://doi.org/10.3233/SHTI260271" target="_blank" rel="noopener">Making LLM Predictions Interpretable: Fine-Tuning GPT-4o for Early Discontinuation of Cancer Medication</a></h3><p>Studies in Health Technology and Informatics, 336, 750–754</p></div><div class="references"><a href="https://doi.org/10.3233/SHTI260271" target="_blank" rel="noopener">DOI</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://doi.org/10.1145/3816980" target="_blank" rel="noopener">One Question, Four Voices: How Advice for Alzheimer’s Caregiving Differs Between Caregivers, Clinicians, and Large Language Models</a></h3><p>Proceedings of the ACM on Human-Computer Interaction, 10(6), CSCW 2026 · <em>Impact Recognition</em></p></div><div class="references"><a href="https://doi.org/10.1145/3816980" target="_blank" rel="noopener">DOI</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://doi.org/10.1145/3805689.3806456" target="_blank" rel="noopener">Beyond the Response: Examining Reasoning and Execution Fidelity in Large Language Models for Mental Health</a></h3><p>The 2026 ACM Conference on Fairness, Accountability, and Transparency (FAccT 2026), 6702–6722</p></div><div class="references"><a href="https://doi.org/10.1145/3805689.3806456" target="_blank" rel="noopener">DOI</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://aclanthology.org/2026.gem-main.38/" target="_blank" rel="noopener">MHGraphBench: Knowledge Graph-Grounded Benchmarking of Mental Health Knowledge in Large Language Models</a></h3><p>Proceedings of the Fifth Workshop on Generation, Evaluation and Metrics (GEM), 393–409</p></div><div class="references"><a href="https://aclanthology.org/2026.gem-main.38/" target="_blank" rel="noopener">ACL Anthology</a><a href="https://doi.org/10.18653/v1/2026.gem-main.38" target="_blank" rel="noopener">DOI</a></div></article><article class="paper preprint preprint"><time>2026</time><div><h3><a href="https://arxiv.org/abs/2611.14780" target="_blank" rel="noopener">RE-PRESENT: Evidence Triangulation across Alternative Candidate-Space Views for Efficient LLM Ensemble Inference</a></h3><p>Preprint</p></div><div class="references"><a href="https://arxiv.org/abs/2611.14780" target="_blank" rel="noopener">arXiv</a></div></article><article class="paper preprint preprint"><time>2026</time><div><h3><a href="https://www.medrxiv.org/content/10.64898/2026.09.02.26362079v1" target="_blank" rel="noopener">Online Peer Support Use Among Informal Caregivers of People Living With Alzheimer Disease or Related Dementias: National Cross-Sectional Web-Based Survey</a></h3><p>Preprint</p></div><div class="references"><a href="https://www.medrxiv.org/content/10.64898/2026.09.02.26362079v1" target="_blank" rel="noopener">medRxiv</a></div></article><article class="paper preprint preprint"><time>2026</time><div><h3><a href="https://arxiv.org/abs/2607.25864" target="_blank" rel="noopener">DRIFT: Direct-Recursive Intervention-Conditioned Forecasting of ICU Physiological Trajectories</a></h3><p>Preprint</p></div><div class="references"><a href="https://arxiv.org/abs/2607.25864" target="_blank" rel="noopener">arXiv</a></div></article><article class="paper preprint preprint"><time>2026</time><div><h3><a href="https://arxiv.org/abs/2606.14961" target="_blank" rel="noopener">CoRA: Confidence–Rationale Alignment for Reliable Chain-of-Thought Reasoning</a></h3><p>Preprint</p></div><div class="references"><a href="https://arxiv.org/abs/2606.14961" target="_blank" rel="noopener">arXiv</a></div></article><article class="paper preprint preprint"><time>2026</time><div><h3><a href="https://arxiv.org/abs/2603.08999" target="_blank" rel="noopener">Learning When to Sample: Confidence-Aware Selective Sampling for Efficient Chain-of-Thought Reasoning</a></h3><p>Preprint</p></div><div class="references"><a href="https://arxiv.org/abs/2603.08999" target="_blank" rel="noopener">arXiv</a></div></article><article class="paper conference accepted"><time>2025</time><div><h3><a href="https://doi.org/10.1145/3696410.3714736" target="_blank" rel="noopener">Catalysts of Conversation: Examining Interaction Dynamics Between Topic Initiators and Commentors in Alzheimer’s Disease Online Communities</a></h3><p>Proceedings of the ACM on Web Conference 2025, 4913–4924</p></div><div class="references"><a href="https://doi.org/10.1145/3696410.3714736" target="_blank" rel="noopener">DOI</a><a href="https://arxiv.org/abs/2412.13388" target="_blank" rel="noopener">arXiv</a></div></article><article class="paper journal accepted"><time>2025</time><div><h3><a href="https://scholar.google.com/scholar?q=Decoding+Student+Insights+Analyzing+Response+Change+in+NAEP+Mathematics+Constructed+Response+Items" target="_blank" rel="noopener">Decoding Student Insights: Analyzing Response Change in NAEP Mathematics Constructed Response Items</a></h3><p>International Electronic Journal of Elementary Education, 17(2), 237–252</p></div><div class="references"><a href="https://scholar.google.com/scholar?q=Decoding+Student+Insights+Analyzing+Response+Change+in+NAEP+Mathematics+Constructed+Response+Items" target="_blank" rel="noopener">Scholar</a></div></article><article class="paper conference accepted"><time>2025</time><div><h3><a href="https://doi.org/10.3233/SHTI251366" target="_blank" rel="noopener">Examining Online Caregiving Discussions Across Racial Groups of Informal Alzheimer’s Disease Caregivers</a></h3><p>Studies in Health Technology and Informatics, 329, 2094–2095</p></div><div class="references"><a href="https://doi.org/10.3233/SHTI251366" target="_blank" rel="noopener">DOI</a></div></article><article class="paper conference accepted"><time>2025</time><div><h3><a href="https://doi.org/10.1007/978-3-031-95841-0_70" target="_blank" rel="noopener">Using Large Language Model for Efficient Extraction of Treatment Discontinuation Information: A Study of Online Breast Cancer Community Posts</a></h3><p>Artificial Intelligence in Medicine 2025, 379–383</p></div><div class="references"><a href="https://doi.org/10.1007/978-3-031-95841-0_70" target="_blank" rel="noopener">DOI</a></div></article><article class="paper journal accepted"><time>2024</time><div><h3><a href="https://doi.org/10.2196/60050" target="_blank" rel="noopener">Sentiment Dynamics Among Informal Caregivers in Web-Based Alzheimer Communities: Systematic Analysis of Emotional Support and Interaction Patterns</a></h3><p>JMIR Aging, 7, e60050</p></div><div class="references"><a href="https://doi.org/10.2196/60050" target="_blank" rel="noopener">DOI</a></div></article><article class="paper journal accepted"><time>2024</time><div><h3><a href="https://doi.org/10.2196/22769" target="_blank" rel="noopener">Applications and Concerns of ChatGPT and Other Conversational Large Language Models in Health Care: Systematic Review</a></h3><p>Journal of Medical Internet Research, 26, e22769</p></div><div class="references"><a href="https://doi.org/10.2196/22769" target="_blank" rel="noopener">DOI</a></div></article><article class="paper journal accepted"><time>2024</time><div><h3><a href="https://doi.org/10.2196/55169" target="_blank" rel="noopener">Perceptions and Utilization of Online Peer Support Among Informal Dementia Caregivers: Survey Study</a></h3><p>JMIR Aging, 7, e55169</p></div><div class="references"><a href="https://doi.org/10.2196/55169" target="_blank" rel="noopener">DOI</a></div></article><article class="paper conference accepted"><time>2024</time><div><h3><a href="https://scholar.google.com/scholar?q=Examining+Oral+Anti-Cancer+Medication+Continuation+Using+Questionnaires+Prescription+Refills+and+Structured+Electronic+Health+Records" target="_blank" rel="noopener">Examining Oral Anti-Cancer Medication Continuation Using Questionnaires, Prescription Refills, and Structured Electronic Health Records</a></h3><p>AMIA Annual Symposium Proceedings, 865–874</p></div><div class="references"><a href="https://scholar.google.com/scholar?q=Examining+Oral+Anti-Cancer+Medication+Continuation+Using+Questionnaires+Prescription+Refills+and+Structured+Electronic+Health+Records" target="_blank" rel="noopener">Scholar</a></div></article><article class="paper conference accepted"><time>2024</time><div><h3><a href="https://scholar.google.com/scholar?q=Fatigue+Pain+and+Medication+Mining+Online+Posts+Regarding+Rheumatoid+Arthritis+From+Reddit" target="_blank" rel="noopener">Fatigue, Pain, and Medication: Mining Online Posts Regarding Rheumatoid Arthritis From Reddit</a></h3><p>AMIA Annual Symposium Proceedings, 754–763</p></div><div class="references"><a href="https://scholar.google.com/scholar?q=Fatigue+Pain+and+Medication+Mining+Online+Posts+Regarding+Rheumatoid+Arthritis+From+Reddit" target="_blank" rel="noopener">Scholar</a></div></article><article class="paper journal accepted"><time>2024</time><div><h3><a href="https://doi.org/10.1038/s41598-024-66319-z" target="_blank" rel="noopener">Optimizing word embeddings for small datasets: a case study on patient portal messages from breast cancer patients</a></h3><p>Scientific Reports 14, 16117</p></div><div class="references"><a href="https://doi.org/10.1038/s41598-024-66319-z" target="_blank" rel="noopener">DOI</a></div></article><article class="paper journal accepted"><time>2023</time><div><h3><a href="https://doi.org/10.2196/48193" target="_blank" rel="noopener">Examining Online Behaviors of Adult-Child and Spousal Caregivers for People Living With Alzheimer Disease or Related Dementias: Comparative Study in an Open Online Community</a></h3><p>Journal of Medical Internet Research, 25, e48193</p></div><div class="references"><a href="https://doi.org/10.2196/48193" target="_blank" rel="noopener">DOI</a></div></article><article class="paper journal accepted"><time>2023</time><div><h3><a href="https://doi.org/10.2196/42985" target="_blank" rel="noopener">Examining Rural and Urban Sentiment Difference in COVID-19–Related Topics on Twitter: Word Embedding–Based Retrospective Study</a></h3><p>Journal of Medical Internet Research, 25, e42985</p></div><div class="references"><a href="https://doi.org/10.2196/42985" target="_blank" rel="noopener">DOI</a></div></article><article class="paper conference accepted"><time>2023</time><div><h3><a href="https://scholar.google.com/scholar?q=The+Hidden+Patient+Connections+Predicting+Hormonal+Therapy+Medication+Discontinuation+Using+Hypergraph+Neural+Network+on+Clinical+Communications" target="_blank" rel="noopener">The Hidden Patient Connections: Predicting Hormonal Therapy Medication Discontinuation Using Hypergraph Neural Network on Clinical Communications</a></h3><p>AMIA Summits on Translational Science Proceedings, 505–514</p></div><div class="references"><a href="https://scholar.google.com/scholar?q=The+Hidden+Patient+Connections+Predicting+Hormonal+Therapy+Medication+Discontinuation+Using+Hypergraph+Neural+Network+on+Clinical+Communications" target="_blank" rel="noopener">Scholar</a></div></article><article class="paper journal accepted"><time>2022</time><div><h3><a href="https://doi.org/10.2196/31687" target="_blank" rel="noopener">The Public Perception of the #GeneEditedBabies Event Across Multiple Social Media Platforms: Observational Study</a></h3><p>Journal of Medical Internet Research, 24(3), e31687</p></div><div class="references"><a href="https://doi.org/10.2196/31687" target="_blank" rel="noopener">DOI</a></div></article><article class="paper journal accepted"><time>2022</time><div><h3><a href="https://doi.org/10.2196/35702" target="_blank" rel="noopener">Implicit Incentives Among Reddit Users to Prioritize Attention Over Privacy and Reveal Their Faces When Discussing Direct-to-Consumer Genetic Test Results: Topic and Attention Analysis</a></h3><p>JMIR Infodemiology, 2(2), e35702</p></div><div class="references"><a href="https://doi.org/10.2196/35702" target="_blank" rel="noopener">DOI</a></div></article><article class="paper conference accepted"><time>2022</time><div><h3><a href="https://scholar.google.com/scholar?q=Rough+Day+Need+a+Hug+Learning+Challenges+and+Experiences+of+the+Alzheimer%27s+Disease+and+Related+Dementia+Caregivers+on+Reddit" target="_blank" rel="noopener">“Rough Day... Need a Hug”: Learning Challenges and Experiences of the Alzheimer’s Disease and Related Dementia Caregivers on Reddit</a></h3><p>Proceedings of the International AAAI Conference on Web and Social Media, 16(1), 711–722</p></div><div class="references"><a href="https://scholar.google.com/scholar?q=Rough+Day+Need+a+Hug+Learning+Challenges+and+Experiences+of+the+Alzheimer%27s+Disease+and+Related+Dementia+Caregivers+on+Reddit" target="_blank" rel="noopener">Scholar</a></div></article><article class="paper conference accepted"><time>2022</time><div><h3><a href="https://scholar.google.com/scholar?q=Predicting+Hormonal+Therapy+Medication+Discontinuation+for+Breast+Cancer+Patients+Using+Structured+Data+in+Electronic+Medical+Records" target="_blank" rel="noopener">Predicting Hormonal Therapy Medication Discontinuation for Breast Cancer Patients Using Structured Data in Electronic Medical Records</a></h3><p>AMIA Summits on Translational Science Proceedings, 359–368</p></div><div class="references"><a href="https://scholar.google.com/scholar?q=Predicting+Hormonal+Therapy+Medication+Discontinuation+for+Breast+Cancer+Patients+Using+Structured+Data+in+Electronic+Medical+Records" target="_blank" rel="noopener">Scholar</a></div></article><article class="paper chapter accepted"><time>2022</time><div><h3><a href="https://scholar.google.com/scholar?q=Detecting+Personal+Health+Mentions+from+Social+Media+Using+Supervised+Machine+Learning" target="_blank" rel="noopener">Detecting Personal Health Mentions from Social Media Using Supervised Machine Learning</a></h3><p>Personal Health Informatics: Patient Participation in Precision Health, Springer, 247–266</p></div><div class="references"><a href="https://scholar.google.com/scholar?q=Detecting+Personal+Health+Mentions+from+Social+Media+Using+Supervised+Machine+Learning" target="_blank" rel="noopener">Scholar</a></div></article></div><a href="#publications">Back to publications ↑</a></details><div class="latest"><article class="paper conference accepted"><time>2027</time><div><h3><a href="https://arxiv.org/abs/2605.26433" target="_blank" rel="noopener">Vectors Are Not Neutral: Sensitive-Information Inference from Exported LLM Representations in Summarization</a></h3><p>Findings of the ACL: EACL 2027 · Accepted</p></div><div class="references"><a href="https://arxiv.org/abs/2605.26433" target="_blank" rel="noopener">arXiv</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://www.medrxiv.org/content/10.64898/2026.08.29.26361731v1" target="_blank" rel="noopener">CPT/HCPCS Code Recommendation from Clinical Notes: A Comparative Evaluation of AI Methods</a></h3><p>IEEE BigData 2026 · 9th Special Session on Healthcare Data · Accepted</p></div><div class="references"><a href="https://www.medrxiv.org/content/10.64898/2026.08.29.26361731v1" target="_blank" rel="noopener">medRxiv</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://www.medrxiv.org/content/10.64898/2026.09.02.26362086v1" target="_blank" rel="noopener">From Clinical Free Text to Auditable Concepts: An Agentic Framework for Interpretable Prediction</a></h3><p>WISE 2026 · 3rd International Workshop on AI-for-Good: AI for a Better Society · Accepted</p></div><div class="references"><a href="https://www.medrxiv.org/content/10.64898/2026.09.02.26362086v1" target="_blank" rel="noopener">medRxiv</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://arxiv.org/abs/2608.01570" target="_blank" rel="noopener">Characterizing Treatment-Context Medication Evidence Across Clinic Notes and Structured EHR Medication History</a></h3><p>IEEE BIBM 2026 Workshop · Accepted (revision requested)</p></div><div class="references"><a href="https://arxiv.org/abs/2608.01570" target="_blank" rel="noopener">arXiv</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://amia.secure-platform.com/symposium/gallery/rounds/82037/details/29233" target="_blank" rel="noopener">Disentangling Prompt Element Level Risk Factors for Hallucinations and Omissions in Mental Health LLM Responses</a></h3><p>AMIA 2026 Annual Symposium · Oral presentation · <em>Distinguished Paper Award</em></p></div><div class="references"><a href="https://amia.secure-platform.com/symposium/gallery/rounds/82037/details/29233" target="_blank" rel="noopener">AMIA Program</a><a href="https://openreview.net/forum?id=dgTh0MYNVP" target="_blank" rel="noopener">OpenReview</a><a href="https://arxiv.org/abs/2604.00014" target="_blank" rel="noopener">arXiv</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://arxiv.org/abs/2603.10494" target="_blank" rel="noopener">Coverage-Controlled Preference Mining from Noisy Claim Verification for Evidence-Grounded Generation</a></h3><p>ACML 2026 · Accepted</p></div><div class="references"><a href="https://arxiv.org/abs/2603.10494" target="_blank" rel="noopener">arXiv</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://doi.org/10.3233/SHTI260271" target="_blank" rel="noopener">Making LLM Predictions Interpretable: Fine-Tuning GPT-4o for Early Discontinuation of Cancer Medication</a></h3><p>Studies in Health Technology and Informatics, 336, 750–754</p></div><div class="references"><a href="https://doi.org/10.3233/SHTI260271" target="_blank" rel="noopener">DOI</a></div></article><article class="paper conference accepted"><time>2026</time><div><h3><a href="https://doi.org/10.1145/3816980" target="_blank" rel="noopener">One Question, Four Voices: How Advice for Alzheimer’s Caregiving Differs Between Caregivers, Clinicians, and Large Language Models</a></h3><p>Proceedings of the ACM on Human-Computer Interaction, 10(6), CSCW 2026 · <em>Impact Recognition</em></p></div><div class="references"><a href="https://doi.org/10.1145/3816980" target="_blank" rel="noopener">DOI</a></div></article></div></section></div><section id="service" class="shell"><h2>Academic service</h2>
+<div class="service-lines"><article><h3>Program committees</h3><p>ACM Web Science (2023–2024) · ICWSM (2027) · PAKDD Applied Data Science Track (2027, invitation accepted)</p></article>
+<article><h3>Peer review</h3><p>ACM FAccT · AAAI · ACL Rolling Review · ACM CHI · The Web Conference · ICTAI · AMIA</p><p>JMIR journals · Frontiers in Public Health</p></article></div></section>
+<section class="supplement" aria-labelledby="sup-title"><div class="shell endnote">
+<div><h2 id="sup-title">Supplementary Material</h2>
+<ol><li>I currently supervise five cats. Progress has been limited.</li>
+<li>I reached the Ruby League on Duolingo while learning Cantonese.</li>
+<li>My family’s home in Yangzhou is about a century old and has its own encyclopedia entry.</li>
+<li>My other honors include Chick-fil-A Signature status.</li></ol></div>
+<figure><img src="assets/feline-cohort.png" width="1254" height="1254" loading="lazy" alt="Four watercolor cats perched on and around a pile of Christmas presents.">
+<figcaption><strong>Figure S1.</strong> The original cohort. Nian was recruited later.<small>I drew the original illustration on Christmas Eve, 2024.</small></figcaption></figure>
+</div></section></main><footer class="site-footer">
     <div class="shell footer-grid">
       <div>
         <strong>Congning Ni, Ph.D.</strong>
@@ -261,9 +448,16 @@
         <a href="https://github.com/CongningNI" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
-  </footer>
-
-  <script src="js/data.js?v=20261113-news"></script>
-  <script src="js/script.js?v=20261113-news"></script>
-</body>
-</html>
+  </footer><script>const toggle=document.querySelector('.nav-toggle'), menu=document.querySelector('.nav-links');
+function nav(open){menu.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open))}
+toggle.onclick=()=>nav(!menu.classList.contains('open'));
+menu.onclick=()=>nav(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')nav(false)});
+const filters=document.querySelectorAll('[data-category]');
+function filterBy(key){
+ for(const btn of filters)btn.setAttribute('aria-pressed',String(btn.dataset.category===key));
+ for(const paper of document.querySelectorAll('.full .paper'))paper.hidden=key!=='all'&&!paper.classList.contains(key);
+}
+for(const btn of filters)btn.onclick=()=>filterBy(btn.dataset.category);
+document.querySelector('#publications details').ontoggle=e=>{if(!e.target.open)filterBy('all')};
+</script></body></html>
